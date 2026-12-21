@@ -100,6 +100,7 @@ void rFile(char *f2) {
                     c = 0;
                 } else if (strcmp(r, "n") == 0) {
                     printf("operation cancelled\n");
+                    c = 0;
                 } else {
                     printf("Error, choose \"y\" or \"n\"\n");
                 }
