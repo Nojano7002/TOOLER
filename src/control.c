@@ -10,6 +10,8 @@ void comControll(char *f1, char *f2) {
 
     if (strcmp(f1, "cfile") == 0) {
         cFile(f2);
+    } else if (strcmp(f1, "rfile") == 0) {
+        rFile(f2);
     } else {
         printf("Error\n");
     }

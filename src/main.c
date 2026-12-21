@@ -9,8 +9,8 @@ int main() {
     printf("                     TOOLER v0.0.0\n");
     printf("########################################################\n");
     printf("[1] exit\n");
-    printf("[2] cfile nameFile[opzional]\n");
-    printf("[3] boh\n");
+    printf("[2] cfile fileName[opzional]\n");
+    printf("[3] rfile fileName\n");
     printf("[4] boh\n");
     printf("[5] boh\n");
 

@@ -3,5 +3,6 @@
 
 
 void cFile(char *fileName);
+void rFile(char *fileName);
 
 #endif
