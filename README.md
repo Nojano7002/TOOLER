@@ -62,7 +62,6 @@ The order matters. If you answer `n`, the file stays in place and `dir r` fails 
 
 - Paths with spaces and quoted arguments are unsupported. For example, `rfile my notes.txt` targets `my`. Check the name in the confirmation prompt.
 - Keep each command to 98 bytes or fewer before pressing Enter. Longer lines can be split across prompts.
-- Listing a missing or inaccessible directory with `dir s` can crash the program.
 - Directory errors can be misleading. For example, `dir r` may report that a nonempty directory doesn't exist. File deletion failures can go unreported.
 - Use `exit` to quit. End-of-input handling is incomplete, and `exit` currently returns status code 1.
 
