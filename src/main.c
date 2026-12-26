@@ -6,12 +6,12 @@
 
 int main() {
     printf("########################################################\n");
-    printf("                     TOOLER v0.0.0\n");
+    printf("                     TOOLER v0.0.0(1.2)\n");
     printf("########################################################\n");
     printf("[1] exit\n");
     printf("[2] cfile fileName[opzional]\n");
     printf("[3] rfile fileName\n");
-    printf("[4] boh\n");
+    printf("[4] dir [option] dirPath\n");
     printf("[5] boh\n");
 
     char input[100];

@@ -1,4 +1,4 @@
-// This file contains all the functions that manage files/folders.
+// This file contains all the functions that manage files.
 
 #include <stdio.h>
 #include <string.h>
@@ -107,5 +107,4 @@ void rFile(char *f2) {
             }
         }
     }
-
 }
