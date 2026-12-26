@@ -11,16 +11,16 @@ extern void contrlDir(char *f3) {
 
     if (dir == NULL) {
         perror("opendir");
+    } else {
+        struct dirent *elemento;
+
+        printf("File:\n");
+        while ((elemento = readdir(dir)) != NULL) {
+            printf("%s\n", elemento->d_name);
+        }
+
+        closedir(dir);
     }
-
-    struct dirent *elemento;
-
-    printf("File:\n");
-    while ((elemento = readdir(dir)) != NULL) {
-        printf("%s\n", elemento->d_name);
-    }
-
-    closedir(dir);
 }
 
 void dirMan(char *f2, char *f3) {
