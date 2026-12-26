@@ -74,3 +74,19 @@ The order matters. If you answer `n`, the file stays in place and `dir r` fails 
 | [fileManagement.c](src/fileManagement.c) | Handles file creation, overwriting, deletion, and confirmation prompts. |
 | [dirManagement.c](src/dirManagement.c) | Creates, lists, and removes directories. |
 | [header/](header/) | Declares the functions shared across source files. |
+
+## Contributing
+
+TOOLER is a personal learning project, and I'm
+always open to suggestions and contributions.
+
+Feel free to:
+
+- Report bugs
+- Suggest new features
+- Improve existing code
+- Provide feedback on code quality
+- Submit pull requests
+
+I'm still learning C and Linux system programming,
+so constructive criticism is always appreciated!
