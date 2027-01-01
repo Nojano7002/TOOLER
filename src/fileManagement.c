@@ -2,37 +2,42 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include "../header/fileManagement.h"
 
-extern void YN(char *fileName) { // da cambiare il nome
-    char a[5] = {'\0'};
+extern void YN(char *fileName) {
     int c = 1;
+    size_t size = 0;
+    char *resp = NULL;
+
     while (c) {
         printf("(y/n)> ");
-        if (fgets(a, 5, stdin) == NULL) {
-            printf("Error, choose \"y\" or \"n\"\n");
-        }
-        a[strcspn(a, "\n")] = 0;
+        if (getline(&resp, &size, stdin) != -1) {
+            resp[strcspn(resp, "\n")] = '\0';
 
-        if (strcmp(a, "y") == 0) {
-            c = 0;
-            FILE *file = fopen(fileName, "w");
-            if (file == NULL) {
-                printf("Errore!\n");
+            if (strcmp(resp, "y") == 0) {
+                c = 0;
+                FILE *file = fopen(fileName, "w");
+                if (file == NULL) {
+                    printf("Errore!\n");
+                } else {
+                    printf("File created, without a custom name!\n");
+                    fclose(file);
+                }
+            } else if (strcmp(resp, "n") == 0) {
+                printf("operation cancelled\n");
+                c = 0;
             } else {
-                printf("File created, without a custom name!\n");
-                fclose(file);
+                printf("Error, choose \"y\" or \"n\"\n");
             }
-
-        } else if (strcmp(a, "n") == 0) {
-            printf("operation cancelled\n");
-            c = 0;
         } else {
-            printf("Error, choose \"y\" or \"n\"\n");
+            printf("Error\n");
+            break;
         }
-    }
 
+    }
+    free(resp);
 }
 
 //This function creates the text file in the current folder.
@@ -86,24 +91,26 @@ void rFile(char *f2) {
         if (access(temp, F_OK) == 0) {
             printf("The file \"%s\" exists; do you want to delete it?\n", f2);
             int c = 1;
-            char r[5];
+            size_t size = 0;
+            char *rresp = NULL;
             while (c) {
                 printf("(y/n)> ");
 
-                if (fgets(r, 5, stdin) == NULL) {
-                    printf("Error\n");
-                }
-                r[strcspn(r, "\n")] = 0;
+                if (getline(&rresp, &size, stdin) != -1) {
 
-                if (strcmp(r, "y") == 0) {
-                    unlink(f2);
-                    c = 0;
-                } else if (strcmp(r, "n") == 0) {
-                    printf("operation cancelled\n");
-                    c = 0;
-                } else {
-                    printf("Error, choose \"y\" or \"n\"\n");
+                    rresp[strcspn(rresp, "\n")] = 0;
+
+                    if (strcmp(rresp, "y") == 0) {
+                        unlink(f2);
+                        c = 0;
+                    } else if (strcmp(rresp, "n") == 0) {
+                        printf("operation cancelled\n");
+                        break;
+                    } else {
+                        printf("Error, choose \"y\" or \"n\"\n");
+                    }
                 }
+                free(rresp);
             }
         }
     }

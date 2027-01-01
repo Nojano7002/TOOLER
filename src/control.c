@@ -19,11 +19,11 @@ extern void comControll(char *f1, char *f2, char *f3) {
     }
 }
 
-extern void control(char *input) {
+void control(char *input) {
 
-    char f1[100] = {'\0'};
-    char f2[100] = {'\0'};
-    char f3[100] = {'\0'};
+    char f1[20] = {'\0'};
+    char f2[80] = {'\0'};
+    char f3[80] = {'\0'};
     int nw = 0;
 
     for (int i = 0; i < strlen(input); i++) {
