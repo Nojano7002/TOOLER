@@ -62,7 +62,6 @@ The order matters. If you answer `n`, the file stays in place and `dir r` fails 
 
 - Paths with spaces and quoted arguments are unsupported. For example, `rfile my notes.txt` targets `my`. Check the name in the confirmation prompt.
 - Keep each command to 98 bytes or fewer before pressing Enter. Longer lines can be split across prompts.
-- Listing a missing or inaccessible directory with `dir s` can crash the program.
 - Directory errors can be misleading. For example, `dir r` may report that a nonempty directory doesn't exist. File deletion failures can go unreported.
 - Use `exit` to quit. End-of-input handling is incomplete, and `exit` currently returns status code 1.
 
@@ -75,3 +74,19 @@ The order matters. If you answer `n`, the file stays in place and `dir r` fails 
 | [fileManagement.c](src/fileManagement.c) | Handles file creation, overwriting, deletion, and confirmation prompts. |
 | [dirManagement.c](src/dirManagement.c) | Creates, lists, and removes directories. |
 | [header/](header/) | Declares the functions shared across source files. |
+
+## Contributing
+
+TOOLER is a personal learning project, and I'm
+always open to suggestions and contributions.
+
+Feel free to:
+
+- Report bugs
+- Suggest new features
+- Improve existing code
+- Provide feedback on code quality
+- Submit pull requests
+
+I'm still learning C and Linux system programming,
+so constructive criticism is always appreciated!
