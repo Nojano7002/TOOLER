@@ -1,6 +1,8 @@
 /* This file checks the user input and performs the operation if it exists; otherwise, it will return an simple error. */
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include "../header/fileManagement.h"
 #include "../header/dirManagement.h"
@@ -21,27 +23,51 @@ extern void comControll(char *f1, char *f2, char *f3) {
 
 void control(char *input) {
 
-    char f1[20] = {'\0'};
-    char f2[80] = {'\0'};
-    char f3[80] = {'\0'};
-    int nw = 0;
+    char *f[3] = {
+        calloc(1, 1),
+        calloc(1, 1),
+        calloc(1, 1)
+    };
 
-    for (int i = 0; i < strlen(input); i++) {
+    size_t nw = 0;
+    size_t j = 0;
 
-        if (input[i] == ' ') {
-            nw += 1;
-        } else {
-            if (nw == 0) {
-                char temp[2] = {input[i], '\0'};
-                strcat(f1, temp);
-            } else if (nw == 1) {
-                char temp[2] = {input[i], '\0'};
-                strcat(f2, temp);
-            } else {
-                char temp[2] = {input[i], '\0'};
-                strcat(f3, temp);
+    if (!f[0] || !f[1] || !f[2])
+        goto fine;
+
+    for (size_t i = 0; input[i] != '\0'; i++) {
+
+        if (input[i] == ' ' || input[i] == '\t') {
+
+            if (j > 0) {
+                nw++;
+                j = 0;
             }
+
+            continue;
         }
+
+        if (nw >= 3 || (nw == 2 && strcmp(f[0], "dir") != 0)) {
+            printf("Error: too many arguments\n");
+            goto fine;
+        }
+
+        char *temp = realloc(f[nw], j + 2);
+
+        if (temp == NULL)
+            goto fine;
+
+        f[nw] = temp;
+
+        f[nw][j] = input[i];
+        j++;
+        f[nw][j] = '\0';
     }
-    comControll(f1, f2, f3);
+
+    if (f[0][0] != '\0')
+        comControll(f[0], f[1], f[2]);
+
+fine:
+    for (size_t k = 0; k < 3; k++)
+        free(f[k]);
 }

@@ -5,7 +5,7 @@
 
 int main() {
     printf("########################################################\n");
-    printf("                     TOOLER v0.0.0(1.2)\n");
+    printf("                     TOOLER v0.0.0(1.3)\n");
     printf("########################################################\n");
     printf("[1] exit\n");
     printf("[2] cfile fileName[opzional]\n");
